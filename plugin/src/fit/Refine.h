@@ -19,11 +19,13 @@ class Refine
 public:
     struct Options
     {
-        int maxEvaluations = 192;
-        int populationSize = 16;
-        double sigma = 0.12;
-        unsigned seed = 1;
-        double gateSeconds = -1.0;
+        Options() : maxEvaluations(192), populationSize(16), sigma(0.12),
+        seed(1), gateSeconds(-1.0) {}
+        int maxEvaluations;
+        int populationSize;
+        double sigma;
+        unsigned seed;
+        double gateSeconds;
 
         // How a candidate patch becomes audio. There is no default: refinement
         // is a closed loop around a synth, so without one it returns the patch
