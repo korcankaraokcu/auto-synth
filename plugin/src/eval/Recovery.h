@@ -47,17 +47,20 @@ public:
 
     struct Options
     {
-        int trials = 24;
-        unsigned seed = 0;
-        double sampleRate = 48000.0;
-        double duration = 1.0;
-        double gate = 0.7;
-        bool refine = true;
-        int refineEvaluations = 192;
+        Options() : trials(24), seed(0), sampleRate(48000.0), duration(1.0),
+        gate(0.7), refine(true), refineEvaluations(192),
+        minPeak(0.05f) {}
+        int trials;
+        unsigned seed;
+        double sampleRate;
+        double duration;
+        double gate;
+        bool refine;
+        int refineEvaluations;
         // Random patches can come out inaudible -- three disabled oscillators,
         // or a master level near zero. Scoring those measures nothing, so they
         // are resampled rather than counted.
-        float minPeak = 0.05f;
+        float minPeak;
 
         // Which synth the harness is measuring. Left empty this is the engine
         // in this repository, and the note above about the modelling gap

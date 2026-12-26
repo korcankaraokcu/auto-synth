@@ -42,11 +42,13 @@ public:
 
     struct Options
     {
-        double noteHz = 0.0;      // 0 means "use the detected f0"
-        double gateSeconds = -1.0; // negative means "detect it"
-        int hop = 256;
-        int maxOscillators = kNumOsc;
-        double tolCents = 50.0;
+        Options() : noteHz(0.0), gateSeconds(-1.0), hop(256),
+        maxOscillators(kNumOsc), tolCents(50.0) {}
+        double noteHz;      // 0 means "use the detected f0"
+        double gateSeconds; // negative means "detect it"
+        int hop;
+        int maxOscillators;
+        double tolCents;
 
         // Both level calibrations render, so fitting needs a synth as much as
         // refinement does. Without one they are skipped and the levels stay as

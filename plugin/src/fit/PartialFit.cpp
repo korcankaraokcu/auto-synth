@@ -159,7 +159,7 @@ std::vector<HarmonicGroup> splitByRank (const HarmonicGroup& group,
             double acc = 0.0;
             for (size_t t = 0; t < cols; ++t)
                 acc += factors.h[static_cast<size_t> (r) * cols + t];
-            componentMean[static_cast<size_t> (r)] = static_cast<float> (acc / juce::jmax<size_t> (cols, 1));
+            componentMean[static_cast<size_t> (r)] = static_cast<float> (acc / std::max (cols, static_cast<size_t> (1)));
         }
 
         auto divisor = 0;

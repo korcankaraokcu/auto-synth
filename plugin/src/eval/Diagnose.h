@@ -23,8 +23,9 @@ class Diagnose
 public:
     struct Options
     {
-        int hop = 256;
-        int fft = 2048;
+        Options() : hop(256), fft(2048) {}
+        int hop;
+        int fft;
     };
 
     // Where the rise is sampled, in milliseconds after the note starts.
